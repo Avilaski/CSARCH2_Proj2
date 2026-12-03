@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Machine 7 - Cache Simulator</title>
+
+        <link href="styles.css" rel="stylesheet">
+    </head>
+
+    <body>
+        <main class="container">
+
+            <header>
+                <h1>Cache Memory Simulator</h1>
+                <p>CSARCH2 - Machine 7: 4-Way Set Associative, LRU vs. MRU</p>
+            </header>
+
+
+            <!-- Configs -->
+            <form id="settings">
+                <h2>Configuration</h2>
+
+                <div class="form-container">
+
+                    <div class="input-group">
+                        <label for="block-size">Words per block</label>
+                        <input id="block-size" name="blockSize" type="number" value="16" min="2" step="1" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="cache-blocks">Cache blocks</label>
+                        <input id="cache-blocks" name="cacheBlocks" type="number" value="8" min="4" step="1" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="replacement-policy">Replacement policy</label>
+
+                        <select id="replacement-policy" name="replacementPolicy">
+                            <option value="LRU">LRU</option>
+                            <option value="MRU">MRU</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="read-policy">Read policy</label>
+
+                        <select id="read-policy" name="readPolicy">
+                            <option value="non-load-through">Non-load-through</option>
+                            <option value="load-through">Load-through</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="sequence">Access sequence</label>
+
+                        <select id="sequence" name="sequence">
+                            <option value="sequential">Sequential</option>
+                            <option value="mid-repeat">Mid-repeat</option>
+                            <option value="random">Random (64 accesses)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="random-seed">Random seed</label>
+                        <input id="random-seed" name="seed" type="number" value="2026" min="0" max="4294967295" step="1" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="cache-latency">Cache latency (ns)</label>
+                        <input id="cache-latency" name="cacheLatency" type="number" value="1" min="0.001" step="any" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="memory-latency">Memory latency (ns / word)</label>
+                        <input id="memory-latency" name="memoryLatency" type="number" value="10" min="0.001" step="any" required>
+                    </div>
+
+                </div>
+
+                <p>Main memory: 1,024 blocks | Block size and cache block count must be powers of two</p>
+
+                <button type="submit">Run Simulation</button>
+            </form>
+
+            <p id="status" role="status"></p>
+
+
+            <!-- Cache -->
+            <section aria-labelledby="cache-heading">
+                <h2 id="cache-heading">Cache State</h2>
+
+                <div class="controls">
+                    <label for="view">View</label>
+
+                    <select id="view">
+                        <option value="steps">Step-by-step</option>
+                        <option value="final">Final snapshot</option>
+                    </select>
+                </div>
+
+                <div id="playback" class="controls">
+                    <button id="reset" type="button">Reset</button>
+                    <button id="previous" type="button">Previous</button>
+                    <button id="play" type="button">Play</button>
+                    <button id="next" type="button">Next</button>
+
+                    <label for="speed">Speed</label>
+
+                    <select id="speed">
+                        <option value="1600">Slow</option>
+                        <option value="800" selected>Normal</option>
+                        <option value="300">Fast</option>
+                    </select>
+                </div>
+
+                <p id="access" aria-live="polite"></p>
+
+                <div class="table-container">
+                    <table id="cache-table">
+                        <caption>Current access is the shaded cell</caption>
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Set</th>
+                                <th scope="col">Block 0</th>
+                                <th scope="col">Block 1</th>
+                                <th scope="col">Block 2</th>
+                                <th scope="col">Block 3</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="cache-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+
+            <!-- Statistics -->
+            <section aria-labelledby="statistics-heading">
+                <h2 id="statistics-heading">Statistics</h2>
+
+                <div class="table-container">
+                    <table id="statistics">
+                        <thead>
+                            <tr>
+                                <th scope="col">Metric</th>
+                                <th scope="col">Value</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <th scope="row">Memory accesses</th>
+                                <td id="total-accesses">0</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Cache hits</th>
+                                <td id="cache-hits">0</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Cache misses</th>
+                                <td id="cache-misses">0</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Hit rate</th>
+                                <td id="hit-rate">0.00%</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Miss rate</th>
+                                <td id="miss-rate">0.00%</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Average memory access time</th>
+                                <td id="average-time">0.00 ns</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Total memory access time</th>
+                                <td id="total-time">0.00 ns</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- Trace -->
+            <section aria-labelledby="log-heading">
+                <h2 id="log-heading">Access Log</h2>
+                <pre id="log" tabindex="0" aria-label="Full cache access log"></pre>
+            </section>
+
+        </main>
+
+        <script type="module" src="app.js"></script>
+    </body>
+
+</html>

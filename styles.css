@@ -1,0 +1,203 @@
+/* Main layout */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #ffffff;
+    color: #222222;
+    font-family: 'Leelawadee', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+input,
+select,
+button,
+table,
+pre {
+    font-family: inherit;
+}
+
+.container {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+header {
+    margin-bottom: 32px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+h2 {
+    margin: 0 0 16px;
+    font-size: 20px;
+}
+
+p {
+    margin: 12px 0;
+}
+
+form,
+section {
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #cccccc;
+}
+
+
+/* Inputs and controls */
+
+.form-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+}
+
+.input-group {
+    flex: 1 1 190px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+}
+
+input,
+select,
+button {
+    padding: 6px 8px;
+    border: 1px solid #999999;
+    border-radius: 0;
+    color: #222222;
+    font: inherit;
+}
+
+input,
+select {
+    background-color: #ffffff;
+}
+
+button {
+    background-color: #eeeeee;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #dddddd;
+}
+
+button:disabled {
+    color: #777777;
+    cursor: default;
+}
+
+:focus-visible {
+    outline: 2px solid #333333;
+    outline-offset: 2px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* Cache and statistics tables */
+
+.table-container {
+    overflow: auto;
+    max-height: 480px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 8px 12px;
+    border: 1px solid #aaaaaa;
+}
+
+th {
+    font-weight: normal;
+}
+
+thead th {
+    background-color: #eeeeee;
+    font-weight: bold;
+}
+
+caption {
+    padding-top: 8px;
+    caption-side: bottom;
+    text-align: left;
+    color: #555555;
+    font-size: 14px;
+}
+
+#cache-table td {
+    white-space: nowrap;
+}
+
+.current-access {
+    background-color: #dddddd;
+    outline: 2px solid #555555;
+    outline-offset: -2px;
+}
+
+#statistics th {
+    width: 65%;
+}
+
+
+/* Text outputs */
+
+#status {
+    margin-bottom: 24px;
+}
+
+#log {
+    max-height: 300px;
+    margin: 0;
+    padding: 12px;
+    overflow: auto;
+    border: 1px solid #aaaaaa;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* Small screens */
+
+@media (max-width: 600px) {
+    .container {
+        padding: 16px;
+    }
+
+    .input-group {
+        flex-basis: 100%;
+    }
+}

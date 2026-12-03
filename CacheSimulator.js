@@ -76,3 +76,4 @@ class CacheSimulator {
 }
 
 if (typeof module !== "undefined") module.exports = { CacheSimulator };
+if (typeof window !== "undefined") window.CacheSimulator = CacheSimulator;
